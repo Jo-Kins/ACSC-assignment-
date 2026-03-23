@@ -1,0 +1,33 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string input;
+
+    cout << "Enter a string (can be very large): ";
+    getline(cin, input);
+
+    // ASCII range (256 characters)
+    const int MAX = 256;
+    int count[MAX] = {0};
+
+    // Step 1: Count frequency of each character
+    for (int i = 0; i < input.length(); i++) {
+        count[(unsigned char)input[i]]++;
+    }
+
+    // Step 2: Reconstruct sorted string
+    string sorted = "";
+    for (int i = 0; i < MAX; i++) {
+        while (count[i] > 0) {
+            sorted += char(i);
+            count[i]--;
+        }
+    }
+
+    // Output result
+    cout << "Sorted characters: " << sorted << endl;
+
+    return 0;
+}
